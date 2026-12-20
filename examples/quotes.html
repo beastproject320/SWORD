@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大白话翻译器 · 买多少件更划算</title>
+<style>
+:root{color-scheme:light dark;--foreground:CanvasText;--viz-series-1:light-dark(#00765c,#60d7be);--viz-series-2:light-dark(#6752b8,#b8aaff)}
+body{margin:0;font:16px/1.6 system-ui,sans-serif;color:var(--foreground);background:Canvas}
+main{max-width:620px;margin:6vh auto;padding:18px}h1{font-size:1.2rem;margin:0}p{margin:8px 0 22px}input{width:100%;margin:0;min-height:44px;accent-color:var(--viz-series-1)}.form-label{display:block}.text-small{font-size:.86em}summary{cursor:pointer}
+</style></head><body>
+<main><h1>买多少件，换一家更划算？</h1>
+<p>甲家每件 20 元包邮。乙家每件 19 元，整单另收 150 元运费。拖动数量比较总价。</p>
+<section id="dh-comparison" aria-label="采购件数与含运费总价">
+<style>
+#dh-comparison{display:grid;gap:15px;color:var(--foreground);font-variant-numeric:tabular-nums}
+#dh-comparison h2{line-height:1.45;font-size:1.28em;margin:0;padding-right:2.8em}
+#dh-comparison .dh-compare{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;gap:12px;align-items:center}
+#dh-comparison .dh-t{height:14px;background:color-mix(in srgb,var(--foreground) 6%, transparent);border-radius:3px}
+#dh-comparison .dh-t span{display:block;height:100%;border-radius:3px}
+#dh-comparison .dh-a{background:var(--viz-series-1);width:40%}
+#dh-comparison .dh-b{background:var(--viz-series-2);width:41%}
+#dh-comparison .dh-scale{display:flex;justify-content:space-between;align-items:center;line-height:1.5}
+#dh-comparison .dh-calc{line-height:1.7;margin-top:8px}
+#dh-comparison summary{width:fit-content;padding:6px 0}
+</style>
+<h2 aria-live="polite" data-k="verdict">买 100 件，选甲省 50 元。</h2>
+<div class="dh-compare">
+<span>甲家</span><div class="dh-t" aria-hidden="true"><span class="dh-a" data-k="barA"></span></div><strong data-k="a">2,000 元</strong>
+<span>乙家</span><div class="dh-t" aria-hidden="true"><span class="dh-b" data-k="barB"></span></div><strong data-k="b">2,050 元</strong>
+</div>
+<label class="form-label"><span class="dh-scale">采购数量 <strong data-k="quantity">100 件</strong></span>
+<input type="range" class="form-range" min="50" max="250" step="1" value="100" data-k="slider" aria-label="采购数量，单位为件">
+<span class="dh-scale text-small"><span>50 件</span><span>150 件同价</span><span>250 件</span></span>
+</label>
+<details><summary class="cursor-interaction">看怎么算的</summary><div class="dh-calc">
+<div data-k="calcA">甲家　20 元 × 100 件，包邮</div><div data-k="calcB">乙家　19 元 × 100 件，另加 150 元运费</div>
+<div>乙家每件便宜 1 元，买到 150 件正好抵掉运费。</div>
+</div></details>
+</section>
+<script>
+(function(){
+  const root=document.getElementById('dh-comparison');
+  const el=k=>root.querySelector('[data-k="'+k+'"]');
+  const slider=el('slider');
+  const valid=n=>Number.isInteger(n)&&n>=50&&n<=250;
+  function update(n){
+    const q=valid(n)?n:100;
+    slider.value=String(q);
+    const a=20*q,b=19*q+150;
+    const money=x=>x.toLocaleString('zh-CN')+' 元';
+    el('quantity').textContent=q+' 件';
+    el('verdict').textContent='买 '+q+' 件，'+(a===b?'两家同价。':'选'+(a<b?'甲':'乙')+'省 '+Math.abs(a-b)+' 元。');
+    el('a').textContent=money(a);
+    el('b').textContent=money(b);
+    el('barA').style.width=a/50+'%';
+    el('barB').style.width=b/50+'%';
+    el('calcA').textContent='甲家　20 元 × '+q+' 件 = '+money(a)+'（包邮）';
+    el('calcB').textContent='乙家　19 元 × '+q+' 件 + 150 元运费 = '+money(b);
+    slider.setAttribute('aria-valuetext',q+' 件');
+  }
+  update(100);
+  slider.addEventListener('input',()=>update(Number(slider.value)));
+})();
+</script>
+</main></body></html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SWORD · 大白话翻译器"
+  short_description: "听懂跳跃的口述和改口，补齐专业细节，交付简短易懂的结果"
+  default_prompt: "请用 $dabaihua 帮我理顺接下来的想法，保留我的限制，先给能直接用的结果。"
