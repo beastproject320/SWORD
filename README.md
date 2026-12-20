@@ -1,11 +1,11 @@
-# SWORD v2 · 大白话翻译器（`dabaihua`）
+# SWORD v2 · 大白话翻译器（`sword`）
 
 **简体中文**　|　[English](README.en.md)
 
 > **不用懂 Prompt、不用懂写 Skill、不用懂 Loop。**  
 > 哪怕你对着 AI 疯狂口述五分钟、跳题、反悔改口，SWORD 也能帮你听懂真实目的、自动切入行业专家视角补齐盲区，把大白话直接变成专业成品或可执行指令。
 
-[**复制中文指令**](prompts/zh-CN.txt)　·　[**下载技能包 v2**](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/dabaihua.zip)　·　[**含示例的完整包**](https://github.com/beastproject320/SWORD/archive/refs/heads/main.zip)　·　[**English prompt**](prompts/en.txt)　·　[**在线演示页**](docs/index.html)
+[**复制中文指令**](prompts/zh-CN.txt)　·　[**下载技能包 v2**](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/sword.zip)　·　[**含示例的完整包**](https://github.com/beastproject320/SWORD/archive/refs/heads/main.zip)　·　[**English prompt**](prompts/en.txt)　·　[**在线演示页**](docs/index.html)
 
 完整包内的 `docs/index.html` 是独立中英双语演示页。解压后用浏览器打开，能切换场景、复制指令或下载技能包，无需联网。
 
@@ -52,24 +52,24 @@ SWORD v2 内置 **S-W-O-R-D 五步专业闭环**，采用**精简核心 + 按需
 
 ## 三种安装与使用方式
 
-SWORD 是仓库名，技能名是 `dabaihua`。只想聊天时，直接复制 [中文](prompts/zh-CN.txt) 或 [英文](prompts/en.txt) 指令即可。想让支持技能的应用重复使用，再下载[技能包](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/dabaihua.zip)，解压得到 `dabaihua` 文件夹（v2 内含 `SKILL.md`、`agents/openai.yaml` 和 `references/` 两个参考文件，请整夹保留）。已有同名文件时先比较，避免覆盖自己的版本。
+SWORD 是仓库名，技能名是 `sword`。只想聊天时，直接复制 [中文](prompts/zh-CN.txt) 或 [英文](prompts/en.txt) 指令即可。想让支持技能的应用重复使用，再下载[技能包](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/sword.zip)，解压得到 `sword` 文件夹（v2 内含 `SKILL.md`、`agents/openai.yaml` 和 `references/` 两个参考文件，请整夹保留）。已有同名文件时先比较，避免覆盖自己的版本。
 
 ### 1. Codex
 在有文件访问权限的本地 Codex 会话中粘贴：
 ```text
-请从 https://github.com/beastproject320/SWORD 检查 skills/dabaihua 下的文件，仅安装这个技能到我的 ~/.agents/skills/dabaihua/（包含 references/ 目录）。保留已有的不同版本，不运行无关代码。安装后核对 SKILL.md 的名称和路径，告诉我如何验证。
+请从 https://github.com/beastproject320/SWORD 检查 skills/sword 下的文件，仅安装这个技能到我的 ~/.agents/skills/sword/（包含 references/ 目录）。保留已有的不同版本，不运行无关代码。安装后核对 SKILL.md 的名称和路径，告诉我如何验证。
 ```
-也可以手动把解压出的文件夹放进 `~/.agents/skills/`。个人安装后的文件应为 `~/.agents/skills/dabaihua/SKILL.md`。只在一个项目使用时放到项目的 `.agents/skills/` 下。新开会话，输入 `$dabaihua` 后试用上面的门贴例子。
+也可以手动把解压出的文件夹放进 `~/.agents/skills/`。个人安装后的文件应为 `~/.agents/skills/sword/SKILL.md`。只在一个项目使用时放到项目的 `.agents/skills/` 下。新开会话，输入 `$sword` 后试用上面的门贴例子。
 
 ### 2. 腾讯 WorkBuddy
-下载技能包 `dist/dabaihua.zip`，优先使用当前版本的技能导入功能，选择含 SKILL.md 的 `dabaihua` 目录。如支持本地个人技能，常见路径为 `~/.workbuddy/skills/dabaihua/SKILL.md`。随后在技能列表核对并试一句。[社区导入示例](https://github.com/infometa/workbuddyskills)
+下载技能包 `dist/sword.zip`，优先使用当前版本的技能导入功能，选择含 SKILL.md 的 `sword` 目录。如支持本地个人技能，常见路径为 `~/.workbuddy/skills/sword/SKILL.md`。随后在技能列表核对并试一句。[社区导入示例](https://github.com/infometa/workbuddyskills)
 
 ### 3. 普通 AI（ChatGPT / Claude / Gemini）
 无需安装任何插件：打开 [中文指令](prompts/zh-CN.txt) 或 [English prompt](prompts/en.txt)，复制全部内容，粘贴到一个新对话中，等 AI 回复「你说，我来理。」后，直接把语音转文字或大白话丢进去即可。
 
 ### 其他支持 Agent Skills 的应用
-- **Grok Bot**：将 `skills/dabaihua/SKILL.md` 连同 `references/` 交给自己的 Bot，说明「请先检查这份规则，把它保存为可重复使用的 dabaihua 技能，并用店门告示的例子试一次」。[Grok Bot 技能说明](https://docs.x.ai/grok-bot/skills-routines-and-automations)
-- **OpenClaw**：放到工作区的 `skills/dabaihua/`。[OpenClaw 文档](https://github.com/openclaw/openclaw/blob/main/docs/tools/skills.md)
+- **Grok Bot**：将 `skills/sword/SKILL.md` 连同 `references/` 交给自己的 Bot，说明「请先检查这份规则，把它保存为可重复使用的 sword 技能，并用店门告示的例子试一次」。[Grok Bot 技能说明](https://docs.x.ai/grok-bot/skills-routines-and-automations)
+- **OpenClaw**：放到工作区的 `skills/sword/`。[OpenClaw 文档](https://github.com/openclaw/openclaw/blob/main/docs/tools/skills.md)
 
 ---
 
@@ -80,7 +80,7 @@ SWORD 是仓库名，技能名是 `dabaihua`。只想聊天时，直接复制 [�
 ## 仓库目录结构（v2）
 
 ```text
-skills/dabaihua/
+skills/sword/
 ├── SKILL.md                    # 精简核心规则（S-W-O-R-D 5 步闭环）
 ├── agents/openai.yaml          # Codex 技能元数据
 └── references/
@@ -88,7 +88,7 @@ skills/dabaihua/
     └── examples.md             # 3 组疯狂口述前后对照示例
 prompts/zh-CN.txt               # 中文通用指令（ChatGPT/Claude/Gemini 复制版）
 prompts/en.txt                  # English standalone prompt
-dist/dabaihua.zip               # 技能包（WorkBuddy / 离线导入）
+dist/sword.zip                  # 技能包（WorkBuddy / 离线导入）
 docs/index.html                 # 中英双语离线演示页
 evals/cases.json                # 26 + 5 个评测场景
 ```

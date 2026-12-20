@@ -1,11 +1,11 @@
-# SWORD v2 · Plain-language AI assistant (`dabaihua`)
+# SWORD v2 · Plain-language AI assistant (`sword`)
 
 [简体中文](README.md)　|　**English**
 
 > **No need to know prompts, skills or loops.**  
 > Even if you ramble into your AI for five minutes, jump between topics or change your mind mid-sentence, SWORD helps it catch what you actually mean, switch to the right professional view, fill in the gaps and turn plain speech into a finished result or a ready-to-use brief.
 
-[**Copy the English instructions**](prompts/en.txt) · [**Download the v2 skill**](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/dabaihua.zip) · [**Get the full kit**](https://github.com/beastproject320/SWORD/archive/refs/heads/main.zip) · [**中文指令**](prompts/zh-CN.txt) · [**Demo page**](docs/index.html)
+[**Copy the English instructions**](prompts/en.txt) · [**Download the v2 skill**](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/sword.zip) · [**Get the full kit**](https://github.com/beastproject320/SWORD/archive/refs/heads/main.zip) · [**中文指令**](prompts/zh-CN.txt) · [**Demo page**](docs/index.html)
 
 Open `docs/index.html` from the extracted kit in a browser to try the standalone bilingual demo. It works offline. Its examples are prewritten and do not call a model.
 
@@ -48,28 +48,28 @@ For a hands-on example, open `docs/index.html` in the full kit. Select **Price c
 
 ## Install
 
-The repository is named SWORD. The skill is named `dabaihua`. If you use a regular chat app, paste the [English](prompts/en.txt) or [Chinese](prompts/zh-CN.txt) instructions into a chat or custom instructions.
+The repository is named SWORD. The skill is named `sword`. If you use a regular chat app, paste the [English](prompts/en.txt) or [Chinese](prompts/zh-CN.txt) instructions into a chat or custom instructions.
 
-For apps that support Agent Skills, extract the [skill ZIP](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/dabaihua.zip) and keep the `dabaihua` folder intact. In v2 it contains `SKILL.md`, `agents/openai.yaml` and two files under `references/`. Compare any existing version before replacing it.
+For apps that support Agent Skills, extract the [skill ZIP](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/sword.zip) and keep the `sword` folder intact. In v2 it contains `SKILL.md`, `agents/openai.yaml` and two files under `references/`. Compare any existing version before replacing it.
 
 ### Codex
 Paste this into a local Codex session with file access:
 ```text
-Review the contents of skills/dabaihua in https://github.com/beastproject320/SWORD and install just that skill, including its references/ folder, at ~/.agents/skills/dabaihua/. Preserve any different local version. Do not run unrelated code. Verify the path and name in SKILL.md, then explain how to test it in a fresh session.
+Review the contents of skills/sword in https://github.com/beastproject320/SWORD and install just that skill, including its references/ folder, at ~/.agents/skills/sword/. Preserve any different local version. Do not run unrelated code. Verify the path and name in SKILL.md, then explain how to test it in a fresh session.
 ```
-For a manual install, put the folder under `~/.agents/skills/` for your user account, or `.agents/skills/` inside a single project. Confirm that `dabaihua/SKILL.md` exists. Start a new session and type `$dabaihua` followed by the sign example above.
+For a manual install, put the folder under `~/.agents/skills/` for your user account, or `.agents/skills/` inside a single project. Confirm that `sword/SKILL.md` exists. Start a new session and type `$sword` followed by the sign example above.
 
 ### WorkBuddy
-Download `dist/dabaihua.zip` and use the skill import option if your version includes one. For desktop versions that read local skills, a common location is `~/.workbuddy/skills/dabaihua/SKILL.md`. Check the skill list after importing. [Community reference](https://github.com/infometa/workbuddyskills)
+Download `dist/sword.zip` and use the skill import option if your version includes one. For desktop versions that read local skills, a common location is `~/.workbuddy/skills/sword/SKILL.md`. Check the skill list after importing. [Community reference](https://github.com/infometa/workbuddyskills)
 
 ### Regular AI chats (ChatGPT / Claude / Gemini)
 No install needed. Copy all of [prompts/en.txt](prompts/en.txt) into a new chat, wait for the short acknowledgement, then paste or dictate your messy request.
 
 ### Grok Bot
-Give your Bot [SKILL.md](skills/dabaihua/SKILL.md) together with `references/`, and ask it to review the instructions, save them as a reusable skill if supported, and test the example. [Grok Bot skills guide](https://docs.x.ai/grok-bot/skills-routines-and-automations)
+Give your Bot [SKILL.md](skills/sword/SKILL.md) together with `references/`, and ask it to review the instructions, save them as a reusable skill if supported, and test the example. [Grok Bot skills guide](https://docs.x.ai/grok-bot/skills-routines-and-automations)
 
 ### OpenClaw
-Put the skill at `skills/dabaihua/` in the workspace. See [OpenClaw's documentation](https://github.com/openclaw/openclaw/blob/main/docs/tools/skills.md).
+Put the skill at `skills/sword/` in the workspace. See [OpenClaw's documentation](https://github.com/openclaw/openclaw/blob/main/docs/tools/skills.md).
 
 ---
 
@@ -80,7 +80,7 @@ Put the skill at `skills/dabaihua/` in the workspace. See [OpenClaw's documentat
 ## Repository layout (v2)
 
 ```text
-skills/dabaihua/
+skills/sword/
 ├── SKILL.md                    # lean core rules (S-W-O-R-D five-stage loop)
 ├── agents/openai.yaml          # Codex skill metadata
 └── references/
@@ -88,7 +88,7 @@ skills/dabaihua/
     └── examples.md             # 3 messy-ramble before/after examples
 prompts/zh-CN.txt               # Chinese standalone prompt
 prompts/en.txt                  # English standalone prompt
-dist/dabaihua.zip               # skill package
+dist/sword.zip                  # skill package
 docs/index.html                 # offline bilingual demo page
 evals/cases.json                # 26 + 5 evaluation cases
 ```
