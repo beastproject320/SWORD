@@ -1,4 +1,4 @@
 interface:
-  display_name: "SWORD v2 · 大白话翻译器"
+  display_name: "SWORD v2.1 · 大白话翻译器"
   short_description: "5步专业闭环：接住长段杂乱口述与改口，自动切入行业专家视角，交付白话成品或可执行任务单"
   default_prompt: "请用 $sword 帮我把接下来的大白话想法理顺：保留所有数字、否定和改口，补齐专业盲区，先给能直接用的结果。"

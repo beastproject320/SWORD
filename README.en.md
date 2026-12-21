@@ -1,35 +1,39 @@
-# SWORD v2 · Plain-language AI assistant (`sword`)
+# SWORD v2.1 · Plain-language AI assistant (`sword`)
 
 [简体中文](README.md)　|　**English**
 
 > **No need to know prompts, skills or loops.**  
 > Even if you ramble into your AI for five minutes, jump between topics or change your mind mid-sentence, SWORD helps it catch what you actually mean, switch to the right professional view, fill in the gaps and turn plain speech into a finished result or a ready-to-use brief.
 
-[**Copy the English instructions**](prompts/en.txt) · [**Download the v2 skill**](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/sword.zip) · [**Get the full kit**](https://github.com/beastproject320/SWORD/archive/refs/heads/main.zip) · [**中文指令**](prompts/zh-CN.txt) · [**Demo page**](docs/index.html)
+[**Copy the English instructions**](prompts/en.txt) · [**Download the v2.1 skill**](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/sword.zip) · [**Get the full kit**](https://github.com/beastproject320/SWORD/archive/refs/heads/main.zip) · [**中文指令**](prompts/zh-CN.txt) · [**Demo page**](docs/index.html)
 
 Open `docs/index.html` from the extracted kit in a browser to try the standalone bilingual demo. It works offline. Its examples are prewritten and do not call a model.
 
 ---
 
-## What SWORD v2 does
+## What SWORD v2.1 does
 
 Most people don't struggle because they can't ask. They struggle because they don't know which professional details they left out:
 - After a long voice note and a mid-sentence correction ("handle on the right... no, on the left! and don't add any text"), an ordinary AI often drops earlier constraints.
 - Asked for something "more premium", to "check this contract for traps" or for a renovation quote "with nothing missing", an ordinary AI tends to answer with vague generalities.
+- Across review rounds, rejected lines come back in new wording, or a full file appears before the direction is even agreed.
 
-SWORD v2 runs a five-stage **S-W-O-R-D loop**, with a lean core and professional reference files loaded only when needed:
-1. **S - Sweep & Sort**: take in a five-minute ramble and keep every number, negation, exception and correction.
-2. **W - Who & What mode**: tell apart "make the finished thing", "give me direction" and "write a brief for another AI or person".
-3. **O - Occupational loop**: switch to one of 5 flagship professional views (plus 5 general industries), translate feel-words into concrete parameters, and never invent facts.
+SWORD v2.1 runs a five-stage **S-W-O-R-D loop**, with a lean core and professional reference files loaded only when needed:
+1. **S - Sweep & Sort**: take in a five-minute ramble and keep every number, negation, exception and correction. Obvious speech-to-text typos are corrected quietly from context.
+2. **W - Who & What mode**: tell apart "make the finished thing", "give me direction" and "write a brief for another AI or person". If you ask to summarize or talk direction first, it stays in that lighter form.
+3. **O - Occupational loop**: switch to a flagship professional view, including fashion and apparel merchandising, translate feel-words into concrete parameters, lead business answers with conclusion, evidence and confidence, and never invent facts.
 4. **R - Render & run**: deliver the result when allowed, or a self-contained brief with must-keep / must-avoid items and acceptance criteria.
-5. **D - Double-check & distill**: check the output against the original words, then lead with the result or a short plain conclusion.
+5. **D - Double-check & distill**: check the output against the original words and the cross-turn decision register, then lead with the result or a short plain conclusion.
 
-### Five flagship professional loops
+From round 2 onward, SWORD keeps four columns: confirmed, rejected, parked, and hard constraints. If you review an existing draft page by page, it first shows a mapping table and waits for confirmation before rewriting. Details live in `references/iteration-review.md` inside the skill package.
+
+### Flagship professional loops
 - **Senior designer**: three-second visual hierarchy, sizes and bleed, feel-words turned into parameters, must-keep / must-avoid lists for image generation.
 - **Contract risk reviewer**: risk grading, missing clauses, suggested redlines and questions for a lawyer (not licensed legal advice).
 - **Tax and finance helper**: deduction categories, mixed personal/business use, missing receipts and questions for an accountant (confirm the tax jurisdiction and a licensed accountant).
 - **Construction estimator**: inclusions / exclusions / provisional items, waste, variation rules, payment milestones, and no invented prices.
 - **Director / editor**: first-three-second hook, pacing that avoids a slide-deck feel, layered sound and picture, shot lists you can film from.
+- **Fashion and apparel merchandising**: volume / profit / image styles, price bands, fabric and construction logic, SKU-color-size consistency, and visual standards for fashion decks.
 - *Also covered: software and automation, copywriting and marketing, investment research, procurement, education and customer communication.*
 
 ---
@@ -50,7 +54,7 @@ For a hands-on example, open `docs/index.html` in the full kit. Select **Price c
 
 The repository is named SWORD. The skill is named `sword`. If you use a regular chat app, paste the [English](prompts/en.txt) or [Chinese](prompts/zh-CN.txt) instructions into a chat or custom instructions.
 
-For apps that support Agent Skills, extract the [skill ZIP](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/sword.zip) and keep the `sword` folder intact. In v2 it contains `SKILL.md`, `agents/openai.yaml` and two files under `references/`. Compare any existing version before replacing it.
+For apps that support Agent Skills, extract the [skill ZIP](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/sword.zip) and keep the `sword` folder intact. In v2.1 it contains `SKILL.md`, `agents/openai.yaml` and three files under `references/`. Compare any existing version before replacing it.
 
 ### Codex
 Paste this into a local Codex session with file access:
@@ -75,22 +79,24 @@ Put the skill at `skills/sword/` in the workspace. See [OpenClaw's documentation
 
 ## Check the behavior
 
-[evals/cases.json](evals/cases.json) keeps the original 26 Chinese examples and adds 5 v2 stress cases, one for each flagship professional view, with mid-sentence corrections, negations, feel-words, postponed ideas and traps that tempt the model to invent prices, laws, tax figures or timecodes. Send entries with a `turns` list one message at a time. The skill follows the [Agent Skills format](https://agentskills.io/specification).
+[evals/cases.json](evals/cases.json) keeps the original 26 Chinese examples, adds 5 v2 stress cases, and adds 3 v2.1 cases for cross-turn review and business judgment. Send entries with a `turns` list one message at a time. The skill follows the [Agent Skills format](https://agentskills.io/specification). See [CHANGELOG.md](CHANGELOG.md) for version notes.
 
-## Repository layout (v2)
+## Repository layout (v2.1)
 
 ```text
 skills/sword/
 ├── SKILL.md                    # lean core rules (S-W-O-R-D five-stage loop)
 ├── agents/openai.yaml          # Codex skill metadata
 └── references/
-    ├── domain-loops.md         # professional checklists for 10 domains (loaded as needed)
-    └── examples.md             # 3 messy-ramble before/after examples
+    ├── domain-loops.md         # professional checklists for 11 domains (loaded as needed)
+    ├── examples.md             # 4 before/after examples, including multi-turn review
+    └── iteration-review.md     # decision register, page-by-page review, lightweight-first delivery
 prompts/zh-CN.txt               # Chinese standalone prompt
 prompts/en.txt                  # English standalone prompt
 dist/sword.zip                  # skill package
 docs/index.html                 # offline bilingual demo page
-evals/cases.json                # 26 + 5 evaluation cases
+evals/cases.json                # 26 + 5 + 3 evaluation cases
+CHANGELOG.md                    # version history
 ```
 
 ## Disclaimer
