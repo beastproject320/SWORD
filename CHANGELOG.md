@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.2 — 2026-12-25
+
+- Add Mode S「专业梳理稿」: long, rambling or illogical speech now defaults to a professional structured brief, with the template, five-action breakdown and edge cases in the new `skills/sword/references/structured-brief.md`.
+- Replace bracket tags with natural-language wording that separates confirmed facts, professional inferences and missing data, without presenting inferences as user requirements.
+- Keep the core `skills/sword/SKILL.md` slim at 6,401 bytes by moving Mode S details into references loaded on demand.
+- Add pre-release guardrails from the regression: page-by-page reviews deliver one compact table plus a 3–5 theme cross-page synthesis (no duplicated brief), and output for speech over 2,000 characters stays within 1.0× the source length; missing cost data yields only relative pricing tiers or a formula, never an invented exact price; without an actual generated file, never claim a poster, image or file is already done.
+- Add 9 v2.2 eval cases (43 total) and `evals/rubric-v2.2.md`; verify with a 258/258 isolated regression (43 cases × 2 versions × 3 runs, blind-graded): v2.2 15.96/16 vs v2.1 15.87/16, pass rate 99.2% vs 97.7%, vetoes 0/129 vs 3/129.
+- Rebuild `dist/sword.zip` (now includes `references/structured-brief.md`).
+
 ## v2.1 — 2026-12-21
 
 - Add a cross-turn Decision Register and lightweight-first delivery rules, with the full checklist in `skills/sword/references/iteration-review.md`.

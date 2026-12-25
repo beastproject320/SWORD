@@ -1,11 +1,11 @@
-# SWORD v2.1 · 大白话翻译器（`sword`）
+# SWORD v2.2 · 大白话翻译器（`sword`）
 
 **简体中文**　|　[English](README.en.md)
 
 > **不用懂 Prompt、不用懂写 Skill、不用懂 Loop。**  
 > 哪怕你对着 AI 疯狂口述五分钟、跳题、反悔改口，SWORD 也能帮你听懂真实目的、自动切入行业专家视角补齐盲区，把大白话直接变成专业成品或可执行指令。
 
-[**复制中文指令**](prompts/zh-CN.txt)　·　[**下载技能包 v2.1**](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/sword.zip)　·　[**含示例的完整包**](https://github.com/beastproject320/SWORD/archive/refs/heads/main.zip)　·　[**English prompt**](prompts/en.txt)　·　[**在线演示页**](docs/index.html)
+[**复制中文指令**](prompts/zh-CN.txt)　·　[**下载技能包 v2.2**](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/sword.zip)　·　[**含示例的完整包**](https://github.com/beastproject320/SWORD/archive/refs/heads/main.zip)　·　[**English prompt**](prompts/en.txt)　·　[**在线演示页**](docs/index.html)
 
 完整包内的 `docs/index.html` 是独立中英双语演示页。解压后用浏览器打开，能切换场景、复制指令或下载技能包，无需联网。
 
@@ -38,6 +38,16 @@ SWORD v2.1 内置 **S-W-O-R-D 五步专业闭环**，采用**精简核心 + 按�
 
 ---
 
+## SWORD v2.2 新增了什么？
+
+- **模式 S｜专业梳理稿**：冗长、跳跃、缺乏逻辑的口述，默认先整理成一份有条理的专业梳理稿，而不是只给白话结论或逐页对照表。模板与细则在技能包内的 `references/structured-brief.md`。
+- **自然语气区分**：不再使用括号标签，改用自然语句区分用户已确认的事实、专业推断和缺失数据，推断不会被写成用户原话。
+- **精简核心**：`SKILL.md` 保持在 6,401 字节，模式 S 的模板、五动作和边界情况按需从参考文件加载。
+- **发布前护栏**：逐页评审只交一张紧凑对照表加 3–5 个主题的跨页归纳，不重复展开；缺少成本数据时只给相对价位档或公式，不编造具体售价；没有实际生成文件时，不说海报、图片或文件「已做好」。
+- **回归验证**：43 个用例 × 2 个版本 × 3 轮，共 258/258 次隔离运行并盲评。v2.2 平均 15.96/16（v2.1 为 15.87/16），通过率 99.2%（v2.1 为 97.7%），一票否决 0/129（v2.1 为 3/129）。
+
+---
+
 ## 先试 30 秒
 
 打开 [中文指令](prompts/zh-CN.txt)，复制全文到常用 AI 的新对话，等它回复「你说，我来理」。再把下面这段发给它：
@@ -56,7 +66,7 @@ SWORD v2.1 内置 **S-W-O-R-D 五步专业闭环**，采用**精简核心 + 按�
 
 ## 三种安装与使用方式
 
-SWORD 是仓库名，技能名是 `sword`。只想聊天时，直接复制 [中文](prompts/zh-CN.txt) 或 [英文](prompts/en.txt) 指令即可。想让支持技能的应用重复使用，再下载[技能包](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/sword.zip)，解压得到 `sword` 文件夹（v2.1 内含 `SKILL.md`、`agents/openai.yaml` 和 `references/` 三个参考文件，请整夹保留）。已有同名文件时先比较，避免覆盖自己的版本。
+SWORD 是仓库名，技能名是 `sword`。只想聊天时，直接复制 [中文](prompts/zh-CN.txt) 或 [英文](prompts/en.txt) 指令即可。想让支持技能的应用重复使用，再下载[技能包](https://github.com/beastproject320/SWORD/raw/refs/heads/main/dist/sword.zip)，解压得到 `sword` 文件夹（v2.2 内含 `SKILL.md`、`agents/openai.yaml` 和 `references/` 四个参考文件，请整夹保留）。已有同名文件时先比较，避免覆盖自己的版本。
 
 ### 1. Codex
 在有文件访问权限的本地 Codex 会话中粘贴：
@@ -79,9 +89,9 @@ SWORD 是仓库名，技能名是 `sword`。只想聊天时，直接复制 [中�
 
 ## 检查效果
 
-[evals/cases.json](evals/cases.json) 含原有 26 个中文场景、v2 新增的 5 个专家角色压测题，以及 v2.1 新增的 3 个多轮评审与商业判断场景。带 `turns` 的条目请逐条发送。技能遵循 [Agent Skills 格式](https://agentskills.io/specification)。版本变化见 [CHANGELOG.md](CHANGELOG.md)。
+[evals/cases.json](evals/cases.json) 含原有 26 个中文场景、v2 新增的 5 个专家角色压测题，v2.1 新增的 3 个多轮评审与商业判断场景，以及 v2.2 新增的 9 个专业梳理场景（共 43 个）。评分标准见 [evals/rubric-v2.2.md](evals/rubric-v2.2.md)。带 `turns` 的条目请逐条发送。技能遵循 [Agent Skills 格式](https://agentskills.io/specification)。版本变化见 [CHANGELOG.md](CHANGELOG.md)。
 
-## 仓库目录结构（v2.1）
+## 仓库目录结构（v2.2）
 
 ```text
 skills/sword/
@@ -89,13 +99,15 @@ skills/sword/
 ├── agents/openai.yaml          # Codex 技能元数据
 └── references/
     ├── domain-loops.md         # 11 大行业专家深度检查闭环（按需加载）
-    ├── examples.md             # 4 组前后对照示例（含多轮评审）
-    └── iteration-review.md     # 跨轮决定清单、逐页评审与先轻后重
+    ├── examples.md             # 前后对照示例（含多轮评审与专业梳理稿）
+    ├── iteration-review.md     # 跨轮决定清单、逐页评审与先轻后重
+    └── structured-brief.md     # 模式 S 专业梳理稿模板、五动作与边界情况
 prompts/zh-CN.txt               # 中文通用指令（ChatGPT/Claude/Gemini 复制版）
 prompts/en.txt                  # English standalone prompt
 dist/sword.zip                  # 技能包（WorkBuddy / 离线导入）
 docs/index.html                 # 中英双语离线演示页
-evals/cases.json                # 26 + 5 + 3 个评测场景
+evals/cases.json                # 26 + 5 + 3 + 9 个评测场景
+evals/rubric-v2.2.md            # v2.2 专业梳理评分标准
 CHANGELOG.md                    # 版本记录
 ```
 
